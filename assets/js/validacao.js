@@ -49,8 +49,10 @@ function exibirAlerta(titulo, linhas, tipo) {
         paragrafo.appendChild(document.createTextNode(linha));
     });
 
-    // garante que o alerta apareça na tela (em celulares ele fica abaixo do botão)
-    alerta.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // garante que o alerta apareça na tela (em celulares ele fica abaixo do botão);
+    // sem animação para quem pediu menos movimento nas configurações do sistema
+    var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    alerta.scrollIntoView({ behavior: reduzMovimento ? "auto" : "smooth", block: "nearest" });
 }
 
 // Mostra o resultado de um cálculo. tipo é opcional (padrão: "success").

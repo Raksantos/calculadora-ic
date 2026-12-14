@@ -2,117 +2,116 @@
 <html lang="pt-br">
 
 <head>
-    <!-- Tags meta necessárias para o bootstrap -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="../assets/css/reset.css">
-    <link rel="stylesheet" href="../assets/css/site.css">
+    <meta name="theme-color" content="#0d4c52">
+    <title>Nota final | Calculadora do IC</title>
 
-    <!-- Import do Bootstrap CSS -->
+    <!-- Bootstrap CSS e, depois dele, os estilos do site (que sobrescrevem o Bootstrap) -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
         integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/site.css">
 
-    <!-- Import dos ícones do Font Awesome -->
+    <!-- Ícones do Font Awesome -->
     <script src="https://kit.fontawesome.com/b9710ea44b.js"></script>
-
-    <title>Calculadora do IC</title>
 </head>
 
-<body class="bg-info site-body">
+<body class="site-body">
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- Barra de navegação -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-5">
-        <a class="navbar-brand" href="../index.html">Calculadora-IC</a>
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Principal">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Calculadora do IC</a>
 
-        <!-- Botão para mobile -->
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+            <!-- Botão do menu no celular -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <!-- Itens da navbar -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="../index.html">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="faltas.html">Faltas</a>
-                </li>
-                <li class="nav-item active">
-                    <a class="nav-link" href="notas.html">Nota Final <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="almoco.html">Almoço</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="lanche.html">Lanche</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="passagens.html">Passagens</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="sobre.html">Sobre</a>
-                </li>
-            </ul>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-lg-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faltas.html">Faltas</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="notas.html" aria-current="page">Nota final</a></li>
+                    <li class="nav-item"><a class="nav-link" href="almoco.html">Almoço</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lanche.html">Lanche</a></li>
+                    <li class="nav-item"><a class="nav-link" href="passagens.html">Passagens</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <!-- Container do texto principal -->
-    <div class="container mx-auto text-light mb-5 site-container">
-        <main class="text-center text-justify">
-            <br> <br>
-            <h1 class="font-weight-bold mb-3 pb-3">NOTAS</h1>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Disciplina</span>
-                </div>
-                <input type="text" class="form-control nome-disciplina" placeholder="Opcional">
-            </div>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">AB1</span>
-                </div>
-                <input type="text" inputmode="decimal" class="form-control ab1">
-            </div>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text" id="basic-addon1">AB2</span>
-                </div>
-                <input type="text" inputmode="decimal" class="form-control ab2">
-            </div>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">RA
-                        <i class="text-dark fas fa-question-circle ml-2" data-toggle="tooltip" data-placement="top"
-                            title="Reavaliação."></i>
-                    </span>
-                </div>
-                <input type="text" inputmode="decimal" class="form-control reav">
-            </div>
-            <button type="button" class="btn btn-light mt-2 center calcular">Calcular</button>
-        </main>
-        <br>
-        <div class="alert alert-success invisivel" role="alert">
-            <h4 class="alert-heading text-center" id="titulo-alert">Resultado</h4>
-            <hr>
-            <p class="text-center" id="paragrafo-alert"></p>
-        </div>
-    </div>
+    <main class="container site-container" id="conteudo">
+        <h1 class="pagina-titulo">Nota final</h1>
+        <p class="pagina-intro">Veja se você já está aprovado ou quanto precisa tirar na avaliação final.</p>
 
-    <footer>
-        <span class="text-light text-bold ml-2">Desenvolvedores:</span>
-        <span class="text-light text-bold ml-2">Rodrigo</span>
-        <a class="badge" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
-        <span class="text-light text-bold ml-2">João</span>
-        <a class="badge" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
-        <span class="text-light text-bold ml-2">Clemens</span>
-        <a class="badge" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
+        <div class="cartao">
+            <div class="campo">
+                <label class="campo-rotulo" for="campo-disciplina">Disciplina <span class="campo-opcional">(opcional)</span></label>
+                <input type="text" id="campo-disciplina" class="form-control nome-disciplina">
+            </div>
+            <div class="campo">
+                <div class="campo-linha">
+                    <div>
+                        <label class="campo-rotulo" for="campo-ab1">AB1</label>
+                        <input type="text" inputmode="decimal" id="campo-ab1" class="form-control ab1" placeholder="0 a 10"
+                            aria-describedby="ajuda-abs">
+                    </div>
+                    <div>
+                        <label class="campo-rotulo" for="campo-ab2">AB2</label>
+                        <input type="text" inputmode="decimal" id="campo-ab2" class="form-control ab2" placeholder="0 a 10"
+                            aria-describedby="ajuda-abs">
+                    </div>
+                </div>
+                <p class="campo-ajuda" id="ajuda-abs">Prova que você não fez pode ficar em branco: ela conta como 0.</p>
+            </div>
+            <div class="campo">
+                <label class="campo-rotulo" for="campo-reav">Reavaliação <span class="campo-opcional">(opcional)</span></label>
+                <input type="text" inputmode="decimal" id="campo-reav" class="form-control reav" placeholder="0 a 10"
+                    aria-describedby="ajuda-reav">
+                <p class="campo-ajuda" id="ajuda-reav">Se for maior que a menor nota entre AB1 e AB2, entra no lugar dela.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-block btn-calcular calcular">Calcular</button>
+        </div>
+
+        <div class="alert resultado invisivel" role="alert">
+            <h2 class="alert-heading resultado-titulo" id="titulo-alert">Resultado</h2>
+            <p class="resultado-texto" id="paragrafo-alert"></p>
+        </div>
+    </main>
+
+    <footer class="site-rodape">
+        <div class="site-rodape-conteudo">
+            <p class="rodape-titulo">Criado em 2019 por:</p>
+            <ul class="rodape-autores">
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Rodrigo</span>
+                    <a class="rodape-link" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Rodrigo (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Rodrigo (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">João</span>
+                    <a class="rodape-link" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de João (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de João (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Clemens</span>
+                    <a class="rodape-link" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Clemens (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Clemens (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+            </ul>
+        </div>
     </footer>
 
-    <!-- Imports de plugins JavaScript -->
     <!-- jQuery, Popper.js e Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
@@ -125,13 +124,8 @@
         crossorigin="anonymous"></script>
     <script src="../assets/js/numeros.js"></script>
     <script src="../assets/js/validacao.js"></script>
-    <script type="text/javascript" src="../assets/js/notas.js"></script>
+    <script src="../assets/js/notas.js"></script>
     <script src="../assets/js/atalho-enter.js"></script>
-    <script>
-            $(function () {
-                $('[data-toggle="tooltip"]').tooltip()
-            });
-    </script>
 </body>
 
 </html>

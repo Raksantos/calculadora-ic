@@ -2,70 +2,55 @@
 <html lang="pt-br">
 
 <head>
-    <!-- Tags meta necessárias para o bootstrap -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="../assets/css/reset.css">
-    <link rel="stylesheet" href="../assets/css/site.css">
+    <meta name="theme-color" content="#0d4c52">
+    <title>Almoço | Calculadora do IC</title>
 
-    <!-- Import do Bootstrap CSS -->
+    <!-- Bootstrap CSS e, depois dele, os estilos do site (que sobrescrevem o Bootstrap) -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
         integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/site.css">
 
-    <!-- Import dos ícones do Font Awesome -->
+    <!-- Ícones do Font Awesome -->
     <script src="https://kit.fontawesome.com/b9710ea44b.js"></script>
-
-    <title>Calculadora do IC</title>
 </head>
 
-<body class="bg-info site-body">
+<body class="site-body">
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- Barra de navegação -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-5">
-        <a class="navbar-brand" href="../index.html">Calculadora-IC</a>
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Principal">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Calculadora do IC</a>
 
-        <!-- Botão para mobile -->
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+            <!-- Botão do menu no celular -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <!-- Itens da navbar -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="../index.html">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="faltas.html">Faltas</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="notas.html">Nota Final</a>
-                </li>
-                <li class="nav-item active">
-                    <a class="nav-link" href="almoco.html">Almoço <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="lanche.html">Lanche</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="passagens.html">Passagens</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="sobre.html">Sobre</a>
-                </li>
-            </ul>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-lg-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faltas.html">Faltas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="notas.html">Nota final</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="almoco.html" aria-current="page">Almoço</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lanche.html">Lanche</a></li>
+                    <li class="nav-item"><a class="nav-link" href="passagens.html">Passagens</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <!-- Container do texto principal -->
-    <div class="container mx-auto text-light mb-5 site-container">
-        <main class="text-center text-justify">
-            <br> <br>
-            <h1 class="font-weight-bold mb-3 pb-3">ALMOÇO</h1>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <label class="input-group-text" for="select-tipo-almoco">Tipo</label>
-                </div>
+    <main class="container site-container" id="conteudo">
+        <h1 class="pagina-titulo">Almoço</h1>
+        <p class="pagina-intro">Calcule quanto você vai gastar com almoço no mês.</p>
+
+        <div class="cartao">
+            <div class="campo">
+                <label class="campo-rotulo" for="select-tipo-almoco">Tipo de almoço</label>
                 <select class="custom-select tipo-almoco" id="select-tipo-almoco">
                     <option value="0" disabled selected>Selecione...</option>
                     <option value="ru">Restaurante Universitário</option>
@@ -73,33 +58,31 @@
                     <option value="peso">Por peso (informar o preço)</option>
                 </select>
             </div>
-            <div class="input-group mb-3" id="grupo-valor-fixo" hidden>
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Valor do almoço</span>
-                </div>
-                <input type="text" inputmode="decimal" class="form-control valor-fixo" placeholder="ex.: 25,00">
+            <div class="campo" id="grupo-valor-fixo" hidden>
+                <label class="campo-rotulo" for="campo-valor-fixo">Valor do almoço</label>
+                <input type="text" inputmode="decimal" id="campo-valor-fixo" class="form-control valor-fixo" placeholder="ex.: 25,00">
             </div>
             <div id="grupo-peso" hidden>
-                <div class="input-group mb-2">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text">Preço</span>
-                    </div>
-                    <input type="text" inputmode="decimal" class="form-control preco-peso" placeholder="ex.: 59,90">
+                <div class="campo">
+                    <label class="campo-rotulo" for="campo-preco-peso">Preço</label>
+                    <input type="text" inputmode="decimal" id="campo-preco-peso" class="form-control preco-peso" placeholder="ex.: 59,90">
+                    <fieldset class="campo-opcoes">
+                        <legend class="sr-only">Unidade do preço</legend>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" id="unidade-kg" name="unidade-peso" value="kg" class="custom-control-input" checked>
+                            <label class="custom-control-label" for="unidade-kg">Preço por kg</label>
+                        </div>
+                        <div class="custom-control custom-radio custom-control-inline">
+                            <input type="radio" id="unidade-100g" name="unidade-peso" value="100g" class="custom-control-input">
+                            <label class="custom-control-label" for="unidade-100g">Preço por 100 g</label>
+                        </div>
+                    </fieldset>
                 </div>
-                <div class="mb-3">
-                    <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="unidade-kg" name="unidade-peso" value="kg" class="custom-control-input" checked>
-                        <label class="custom-control-label" for="unidade-kg">Preço por kg</label>
-                    </div>
-                    <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="unidade-100g" name="unidade-peso" value="100g" class="custom-control-input">
-                        <label class="custom-control-label" for="unidade-100g">Preço por 100 g</label>
-                    </div>
-                </div>
-                <div class="mb-2">
+                <fieldset class="campo-grupo">
+                    <legend class="campo-rotulo">Tamanho do prato</legend>
                     <div class="custom-control custom-radio custom-control-inline">
                         <input type="radio" id="prato-pequeno" name="tamanho-prato" value="300" class="custom-control-input">
-                        <label class="custom-control-label" for="prato-pequeno">Prato pequeno (300 g)</label>
+                        <label class="custom-control-label" for="prato-pequeno">Pequeno (300 g)</label>
                     </div>
                     <div class="custom-control custom-radio custom-control-inline">
                         <input type="radio" id="prato-medio" name="tamanho-prato" value="450" class="custom-control-input">
@@ -109,44 +92,56 @@
                         <input type="radio" id="prato-grande" name="tamanho-prato" value="600" class="custom-control-input">
                         <label class="custom-control-label" for="prato-grande">Grande (600 g)</label>
                     </div>
-                </div>
-                <div class="input-group mb-3">
-                    <div class="input-group-prepend">
-                        <span class="input-group-text">Peso do prato (g)</span>
-                    </div>
-                    <input type="text" inputmode="decimal" class="form-control peso-prato" placeholder="escolha acima ou digite">
+                </fieldset>
+                <div class="campo">
+                    <label class="campo-rotulo" for="campo-peso-prato">Peso do prato (g)</label>
+                    <input type="text" inputmode="decimal" id="campo-peso-prato" class="form-control peso-prato" placeholder="ex.: 450"
+                        aria-describedby="ajuda-peso-prato">
+                    <p class="campo-ajuda" id="ajuda-peso-prato">Escolha um tamanho acima ou digite o peso.</p>
                 </div>
             </div>
-            <div class="input-group mb-3">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Almoços no mês</span>
-                </div>
-                <input type="text" inputmode="numeric" class="form-control quantidade">
+            <div class="campo">
+                <label class="campo-rotulo" for="campo-quantidade">Almoços no mês</label>
+                <input type="text" inputmode="numeric" id="campo-quantidade" class="form-control quantidade">
             </div>
-            <button type="button" class="btn btn-light mt-2 center calcular">Calcular</button>
-        </main>
-        <br>
-        <div class="alert alert-success invisivel" role="alert">
-            <h4 class="alert-heading text-center" id="titulo-alert">Resultado</h4>
-            <hr>
-            <p class="text-center" id="paragrafo-alert"></p>
+            <button type="button" class="btn btn-primary btn-block btn-calcular calcular">Calcular</button>
         </div>
-    </div>
 
-    <footer>
-        <span class="text-light text-bold ml-2">Desenvolvedores:</span>
-        <span class="text-light text-bold ml-2">Rodrigo</span>
-        <a class="badge" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
-        <span class="text-light text-bold ml-2">João</span>
-        <a class="badge" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
-        <span class="text-light text-bold ml-2">Clemens</span>
-        <a class="badge" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
+        <div class="alert resultado invisivel" role="alert">
+            <h2 class="alert-heading resultado-titulo" id="titulo-alert">Resultado</h2>
+            <p class="resultado-texto" id="paragrafo-alert"></p>
+        </div>
+    </main>
+
+    <footer class="site-rodape">
+        <div class="site-rodape-conteudo">
+            <p class="rodape-titulo">Criado em 2019 por:</p>
+            <ul class="rodape-autores">
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Rodrigo</span>
+                    <a class="rodape-link" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Rodrigo (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Rodrigo (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">João</span>
+                    <a class="rodape-link" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de João (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de João (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Clemens</span>
+                    <a class="rodape-link" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Clemens (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Clemens (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+            </ul>
+        </div>
     </footer>
 
-    <!-- Imports de plugins JavaScript -->
     <!-- jQuery, Popper.js e Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
@@ -160,7 +155,7 @@
     <script src="../assets/js/numeros.js"></script>
     <script src="../assets/js/validacao.js"></script>
     <script src="../assets/js/precos.js"></script>
-    <script type="text/javascript" src="../assets/js/almoco.js"></script>
+    <script src="../assets/js/almoco.js"></script>
     <script src="../assets/js/atalho-enter.js"></script>
 </body>
 

@@ -2,109 +2,130 @@
 <html lang="pt-br">
 
 <head>
-    <!-- Tags meta necessárias para o bootstrap -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="assets/css/reset.css">
-    <link rel="stylesheet" href="assets/css/site.css">
+    <meta name="theme-color" content="#0d4c52">
+    <title>Calculadora do IC</title>
 
-    <!-- Import do Bootstrap CSS -->
+    <!-- Bootstrap CSS e, depois dele, os estilos do site (que sobrescrevem o Bootstrap) -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
         integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/site.css">
 
-    <!-- Import dos ícones do Font Awesome -->
+    <!-- Ícones do Font Awesome -->
     <script src="https://kit.fontawesome.com/b9710ea44b.js"></script>
-
-    <title>Calculadora do IC</title>
 </head>
 
-<body class="bg-info site-body">
+<body class="site-body">
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- Barra de navegação -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-5">
-        <a class="navbar-brand" href="index.html">Calculadora-IC</a>
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Principal">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Calculadora do IC</a>
 
-        <!-- Botão para mobile -->
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+            <!-- Botão do menu no celular -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <!-- Itens da navbar -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item active">
-                    <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pages/faltas.html">Faltas</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pages/notas.html">Nota Final</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pages/almoco.html">Almoço</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pages/lanche.html">Lanche</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pages/passagens.html">Passagens</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="pages/sobre.html">Sobre</a>
-                </li>
-            </ul>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-lg-auto">
+                    <li class="nav-item active"><a class="nav-link" href="index.html" aria-current="page">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/faltas.html">Faltas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/notas.html">Nota final</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/almoco.html">Almoço</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/lanche.html">Lanche</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/passagens.html">Passagens</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pages/sobre.html">Sobre</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <!-- Container do texto principal -->
-    <div class="container mx-auto text-light mb-5 site-container">
-        <main class="text-center text-justify">
-            <br>
-            <h1 class="font-weight-bold mb-3 pb-3">CALCULADORA DO IC</h1>
-            <p class="lead text-justify">Bem-vindo(a) à Calculadora do IC/UFAL. Aqui você pode realizar diversas contas que
-                te auxiliarão no dia-a-dia como estudante da universidade, tais quais: saber quantas faltas você pode
-                ter sem ser reprovado na disciplina, qual nota será necessária para ser aprovado na avaliação final,
-                além de descobrir quanto será gasto com lanche, almoço ou passagens de ônibus.
-            </p>
-            <a class="btn btn-light mt-2" href="pages/faltas.html" role="button">Faltas <i class="fa fa-calendar-times-o"></i></a>
-            <a class="btn btn-light mt-2" href="pages/notas.html" role="button">Nota Final <i class="fa fa-graduation-cap"></i></a>
-            <a class="btn btn-light mt-2" href="pages/almoco.html" role="button">Almoço <i class="fa fa-cutlery"></i></a>
-            <a class="btn btn-light mt-2" href="pages/lanche.html" role="button">Lanche <i class="fa fa-coffee"></i></a>
-            <a class="btn btn-light mt-2" href="pages/passagens.html" role="button">Passagens <i class="fa fa-bus"></i></a>
-            <a class="btn btn-light mt-2" href="pages/sobre.html" role="button">Sobre <i class="fa fa-info-circle"></i></a>
-        </main>
-    </div>
+    <main class="container site-container" id="conteudo">
+        <h1 class="pagina-titulo">Calculadora do IC</h1>
+        <p class="pagina-intro">Contas rápidas para o dia a dia de quem estuda no IC/UFAL.</p>
 
-    <!-- Modal de boas-vindas (auto-fecha em 3s) -->
-    <div class="modal fade" id="welcomeModal" tabindex="-1" role="dialog" aria-labelledby="welcomeModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"
-                    style="position: absolute; top: 8px; right: 12px; z-index: 1;">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-                <div class="modal-body text-center p-4">
-                    <h5 class="mb-0" id="welcomeModalLabel">Pela esperança de um futuro próspero do IC, estamos de volta</h5>
-                </div>
-            </div>
+        <ul class="lista-calc">
+            <li>
+                <a class="lista-calc-link" href="pages/faltas.html">
+                    <span class="lista-calc-icone" aria-hidden="true"><i class="fa fa-calendar-times-o"></i></span>
+                    <span class="lista-calc-texto">
+                        <span class="lista-calc-nome">Faltas</span>
+                        <span class="lista-calc-desc">Quantas faltas você pode ter sem reprovar por frequência.</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a class="lista-calc-link" href="pages/notas.html">
+                    <span class="lista-calc-icone" aria-hidden="true"><i class="fa fa-graduation-cap"></i></span>
+                    <span class="lista-calc-texto">
+                        <span class="lista-calc-nome">Nota final</span>
+                        <span class="lista-calc-desc">Se você já passou ou quanto precisa tirar na avaliação final.</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a class="lista-calc-link" href="pages/almoco.html">
+                    <span class="lista-calc-icone" aria-hidden="true"><i class="fa fa-cutlery"></i></span>
+                    <span class="lista-calc-texto">
+                        <span class="lista-calc-nome">Almoço</span>
+                        <span class="lista-calc-desc">Quanto você gasta com almoço no mês, no R.U. ou em outro restaurante.</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a class="lista-calc-link" href="pages/lanche.html">
+                    <span class="lista-calc-icone" aria-hidden="true"><i class="fa fa-coffee"></i></span>
+                    <span class="lista-calc-texto">
+                        <span class="lista-calc-nome">Lanche</span>
+                        <span class="lista-calc-desc">Quanto você gasta com café e lanches no mês.</span>
+                    </span>
+                </a>
+            </li>
+            <li>
+                <a class="lista-calc-link" href="pages/passagens.html">
+                    <span class="lista-calc-icone" aria-hidden="true"><i class="fa fa-bus"></i></span>
+                    <span class="lista-calc-texto">
+                        <span class="lista-calc-nome">Passagens</span>
+                        <span class="lista-calc-desc">Quanto você gasta com passagens no mês, com ou sem carteirinha.</span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </main>
+
+    <footer class="site-rodape">
+        <div class="site-rodape-conteudo">
+            <p class="rodape-titulo">Criado em 2019 por:</p>
+            <ul class="rodape-autores">
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Rodrigo</span>
+                    <a class="rodape-link" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Rodrigo (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Rodrigo (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">João</span>
+                    <a class="rodape-link" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de João (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de João (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Clemens</span>
+                    <a class="rodape-link" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Clemens (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Clemens (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+            </ul>
         </div>
-    </div>
-
-    <footer>
-        <span class="text-light text-bold ml-2">Desenvolvedores:</span>
-        <span class="text-light text-bold ml-2">Rodrigo</span>
-        <a class="badge" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
-        <span class="text-light text-bold ml-2">João</span>
-        <a class="badge" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
-        <span class="text-light text-bold ml-2">Clemens</span>
-        <a class="badge" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-github"></i></a>
-        <a class="badge" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"><i class="text-light fab fa-linkedin"></i></a>
     </footer>
 
-    <!-- Imports de plugins JavaScript -->
     <!-- jQuery, Popper.js e Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
         integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
@@ -115,14 +136,6 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
         integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
         crossorigin="anonymous"></script>
-    <script>
-        $(function () {
-            $('#welcomeModal').modal('show');
-            setTimeout(function () {
-                $('#welcomeModal').modal('hide');
-            }, 3000);
-        });
-    </script>
 </body>
 
 </html>

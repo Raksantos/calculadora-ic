@@ -1,106 +1,85 @@
 /* atribui o botão da página à variável "botaoCalcular" */
 var botaoCalcular = document.querySelector(".calcular");
 
-/* atribui o componente select-restaurante da página à variável "restaurante" */
-var restaurante = document.querySelector(".restaurante");
+var tipoAlmoco = document.querySelector(".tipo-almoco");
+var grupoValorFixo = document.getElementById("grupo-valor-fixo");
+var grupoPeso = document.getElementById("grupo-peso");
+var valorFixo = document.querySelector(".valor-fixo");
+var precoPeso = document.querySelector(".preco-peso");
+var pesoPrato = document.querySelector(".peso-prato");
+var quantidade = document.querySelector(".quantidade");
+var tamanhosPrato = document.querySelectorAll('input[name="tamanho-prato"]');
 
-var tipoRestaurante; // 1 = por peso; 2 = por unidade
+// mostra só os campos do tipo de almoço escolhido
+tipoAlmoco.addEventListener("change", function () {
+    grupoValorFixo.hidden = tipoAlmoco.value !== "fixo";
+    grupoPeso.hidden = tipoAlmoco.value !== "peso";
+});
 
-/* cria um event listener para executar a função sempre
-que oum restaurante for selecionado */
-restaurante.addEventListener("change", function (event) {
-    // atribuindo o nome do restaurante
-    var nomeRestaurante = restaurante.options[restaurante.selectedIndex].text;
+// escolher um tamanho de prato preenche o peso (que continua editável)
+tamanhosPrato.forEach(function (opcao) {
+    opcao.addEventListener("change", function () {
+        pesoPrato.value = opcao.value;
+        pesoPrato.classList.remove("is-invalid");
+    });
+});
 
-    /*  verificando se o restaurante é "por peso" ou não:
-        a verificação é feita checando se o texto 'por peso'
-        está contido na string do nome do restaurante
-    */
-    if (nomeRestaurante.indexOf('por peso') > -1) {
-        tipoRestaurante = 1;
-        // exibe o input por peso (gramas) e esconte o por quantidade (unidades)
-        document.getElementById("input-quantidade").hidden = true;
-        document.getElementById("input-peso").hidden = false;
-    }
-    else {
-        tipoRestaurante = 2;
-        // exibe o input por quantidade (unidades) e esconte o por peso (gramas)
-        document.getElementById("input-peso").hidden = true;
-        document.getElementById("input-quantidade").hidden = false;
-    }
+// se o peso for digitado à mão, nenhum tamanho de prato fica marcado
+pesoPrato.addEventListener("input", function () {
+    tamanhosPrato.forEach(function (opcao) { opcao.checked = false; });
 });
 
 /* cria um event listener para executar a função sempre
 que o botão for clicado */
 botaoCalcular.addEventListener("click", function (event) {
-    // atribuindo o nome do restaurante sem informações adicionais (e.g. 'por peso')
-    nomeRestaurante = verificaRestaurante(restaurante.options[restaurante.selectedIndex].text);
-    
-    // atribuindo o componente de saída da página
-    var alert = document.querySelector(".alert");
+    limparErros();
 
-    /* cálculo do preço, dependendo do tipo de restaurante */
-    if (tipoRestaurante == 1) {
-        // pegando o peso do prato
-        var quantidade = document.querySelector(".peso");
-        // calculando preco (preco = valor por Kg X quantidade de Kg's)
-        var preco = parseFloat(restaurante.value * (quantidade.value/1000)).toFixed(2);
-        
-        // se o restaurante for o CEDU, o preço máximo é sempre 14 reais (regra de negócio)
-        if(nomeRestaurante.indexOf("CEDU") > -1 && preco > 14.00) preco = 14.00.toFixed(2);
+    var tipo = tipoAlmoco.value;
+
+    // verificando erros de entrada (só dos campos que aparecem para o tipo escolhido)
+    var erros = [validarSelecao(tipoAlmoco, "Selecione o tipo de almoço.")];
+
+    if (tipo === "fixo") {
+        erros.push(validarCampo(valorFixo, lerNumero(valorFixo.value) > 0,
+            "Preencha o valor do almoço.",
+            "Valor do almoço inválido: informe um número maior que zero (ex.: 25,00)."));
+    }
+    else if (tipo === "peso") {
+        erros.push(validarCampo(precoPeso, lerNumero(precoPeso.value) > 0,
+            "Preencha o preço do almoço por peso.",
+            "Preço inválido: informe um número maior que zero (ex.: 59,90)."));
+        erros.push(validarCampo(pesoPrato, lerNumero(pesoPrato.value) > 0,
+            "Escolha o tamanho do prato ou preencha o peso, em gramas.",
+            "Peso do prato inválido: informe um valor maior que zero, em gramas (ex.: 450)."));
+    }
+
+    // sem tipo escolhido, os campos de quantidade ainda não fazem sentido
+    if (tipo !== "0") {
+        erros.push(validarCampo(quantidade, lerInteiro(quantidade.value) > 0,
+            "Preencha a quantidade de almoços no mês.",
+            "Quantidade inválida: informe um número inteiro maior que zero."));
+    }
+    erros = erros.filter(Boolean);
+
+    if (erros.length > 0) {
+        mostrarErros(erros);
+        return;
+    }
+
+    var qtd = lerInteiro(quantidade.value);
+
+    if (tipo === "ru") {
+        mostrarResultado("Você pagará " + formatarMoeda(PRECOS.almocoRU * qtd) + " de almoço no Restaurante Universitário esse mês.");
+    }
+    else if (tipo === "fixo") {
+        mostrarResultado("Você pagará " + formatarMoeda(lerNumero(valorFixo.value) * qtd) + " de almoço esse mês.");
     }
     else {
-        // pegando a quantidade de almoços
-        var quantidade = document.querySelector(".quantidade");
-        // calculando preco (preco = preco unitário X quantidade)
-        var preco = parseFloat(restaurante.value * quantidade.value).toFixed(2);
-    }
-
-    // verificando erros de entrada
-    if (restaurante.value == 0) {
-        // caso nenhum restaurante tenha sido selecionado
-        // mudando estilos do componente de saída
-        alert.classList.remove("invisivel");
-        alert.classList.remove("alert-success");
-        alert.classList.add("alert-danger");
-
-        //informando erro
-        document.getElementById("paragrafo-alert").innerHTML = "Informe um restaurante válido.";
-    }
-    else if (quantidade.value == "" || quantidade.value < 0) {
-        // caso a quantidade seja inválida
-        // mudando estilos do componente de saída
-        alert.classList.remove("invisivel");
-        alert.classList.remove("alert-success");
-        alert.classList.add("alert-danger");
-
-        //informando erro
-        document.getElementById("paragrafo-alert").innerHTML = "Informe uma quantidade válida.";
-    }
-    else {
-        // caso nenhum erro seja encontrado
-        // mudando estilos do componente de saída
-        alert.classList.remove("invisivel");
-        alert.classList.remove("alert-danger");
-        alert.classList.add("alert-success");
-
-        // informando o preço do almoço
-        document.getElementById("paragrafo-alert").innerHTML = "Você pagará R$ " + preco + " de almoço no " + nomeRestaurante + ".";
+        var gramas = lerNumero(pesoPrato.value);
+        // preço por kg; se foi informado por 100 g, multiplica por 10
+        var precoKg = lerNumero(precoPeso.value) * (document.getElementById("unidade-100g").checked ? 10 : 1);
+        var precoPrato = precoKg * gramas / 1000;
+        mostrarResultado("Um prato de " + gramas.toLocaleString("pt-BR") + " g custa cerca de " + formatarMoeda(precoPrato)
+            + ". Com " + plural(qtd, "almoço", "almoços") + " no mês, você pagará " + formatarMoeda(precoPrato * qtd) + ".");
     }
 });
-
-/* função para verificar o restaurante e retornar seu nome
-    sem informações adicionais (e.g. 'por peso')
-*/
-function verificaRestaurante(restaurante) {
-    if (restaurante.indexOf(' -') > - 1) {
-        /*  se o nome tiver hífen, e consequentemente informações adicionais,
-            retorna uma substring, excluindo tudo a partir do hífen e mantendo
-            apenas o nome original */
-        return restaurante.substring(0, restaurante.indexOf(' -'));
-    }
-    else {
-        // caso contrário retorna o nome que já está correto
-        return restaurante;
-    }
-}

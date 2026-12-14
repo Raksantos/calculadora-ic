@@ -45,7 +45,7 @@
                     <a class="nav-link" href="almoco.html">Almoço <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="cafe.html">Café</a>
+                    <a class="nav-link" href="lanche.html">Lanche</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="passagens.html">Passagens</a>
@@ -64,33 +64,70 @@
             <h1 class="font-weight-bold mb-3 pb-3">ALMOÇO</h1>
             <div class="input-group mb-3">
                 <div class="input-group-prepend">
-                    <label class="input-group-text" for="select-restaurante">Restaurante</label>
+                    <label class="input-group-text" for="select-tipo-almoco">Tipo</label>
                 </div>
-                <select class="custom-select restaurante" required id="select-restaurante">
+                <select class="custom-select tipo-almoco" id="select-tipo-almoco">
                     <option value="0" disabled selected>Selecione...</option>
-                    <option value="3">Restaurante Universitário</option>
-                    <option value="17">BIRA</option>
-                    <option value="17">CEDU - por peso (gramas)</option>
-                    <option value="30">CIC - por peso (gramas)</option>
+                    <option value="ru">Restaurante Universitário</option>
+                    <option value="fixo">Valor fixo (informar o valor)</option>
+                    <option value="peso">Por peso (informar o preço)</option>
                 </select>
             </div>
-            <div class="input-group mb-3" id="input-quantidade" hidden="">
+            <div class="input-group mb-3" id="grupo-valor-fixo" hidden>
                 <div class="input-group-prepend">
-                    <span class="input-group-text">Quantidade</span>
+                    <span class="input-group-text">Valor do almoço</span>
                 </div>
-                <input type="number" min="1" max="31" required class="form-control quantidade">
+                <input type="text" inputmode="decimal" class="form-control valor-fixo" placeholder="ex.: 25,00">
             </div>
-            <div class="input-group mb-3" id="input-peso" hidden="">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Peso (gramas)</span>
+            <div id="grupo-peso" hidden>
+                <div class="input-group mb-2">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">Preço</span>
+                    </div>
+                    <input type="text" inputmode="decimal" class="form-control preco-peso" placeholder="ex.: 59,90">
                 </div>
-                <input type="number" min="1" max="5000" required class="form-control peso">
+                <div class="mb-3">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="unidade-kg" name="unidade-peso" value="kg" class="custom-control-input" checked>
+                        <label class="custom-control-label" for="unidade-kg">Preço por kg</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="unidade-100g" name="unidade-peso" value="100g" class="custom-control-input">
+                        <label class="custom-control-label" for="unidade-100g">Preço por 100 g</label>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="prato-pequeno" name="tamanho-prato" value="300" class="custom-control-input">
+                        <label class="custom-control-label" for="prato-pequeno">Prato pequeno (300 g)</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="prato-medio" name="tamanho-prato" value="450" class="custom-control-input">
+                        <label class="custom-control-label" for="prato-medio">Médio (450 g)</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="prato-grande" name="tamanho-prato" value="600" class="custom-control-input">
+                        <label class="custom-control-label" for="prato-grande">Grande (600 g)</label>
+                    </div>
+                </div>
+                <div class="input-group mb-3">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text">Peso do prato (g)</span>
+                    </div>
+                    <input type="text" inputmode="decimal" class="form-control peso-prato" placeholder="escolha acima ou digite">
+                </div>
+            </div>
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">Almoços no mês</span>
+                </div>
+                <input type="text" inputmode="numeric" class="form-control quantidade">
             </div>
             <button type="button" class="btn btn-light mt-2 center calcular">Calcular</button>
         </main>
         <br>
         <div class="alert alert-success invisivel" role="alert">
-            <h4 class="alert-heading text-center">Resultado</h4>
+            <h4 class="alert-heading text-center" id="titulo-alert">Resultado</h4>
             <hr>
             <p class="text-center" id="paragrafo-alert"></p>
         </div>
@@ -120,7 +157,11 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
         integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
         crossorigin="anonymous"></script>
+    <script src="../assets/js/numeros.js"></script>
+    <script src="../assets/js/validacao.js"></script>
+    <script src="../assets/js/precos.js"></script>
     <script type="text/javascript" src="../assets/js/almoco.js"></script>
+    <script src="../assets/js/atalho-enter.js"></script>
 </body>
 
 </html>

@@ -14,8 +14,8 @@ Saiba mais na página [Sobre](./pages/sobre.html) do site.
 
 - **Faltas** — calcule quantas faltas você pode ter sem reprovar por frequência.
 - **Nota Final** — descubra qual nota você precisa tirar na final para ser aprovado.
-- **Almoço** — some quanto vai gastar com almoço no R.U.
-- **Café** — some quanto vai gastar com café no R.U.
+- **Almoço** — some quanto vai gastar com almoço no R.U., por valor fixo ou por peso.
+- **Lanche** — some quanto vai gastar com café, salgado ou qualquer lanche, informando o preço.
 - **Passagens** — calcule o gasto com passagens de ônibus.
 
 ## 💻 Rodando localmente

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="theme-color" content="#0d4c52">
+    <title>Faltas | Calculadora do IC</title>
+
+    <!-- Bootstrap CSS e, depois dele, os estilos do site (que sobrescrevem o Bootstrap) -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" href="../assets/css/site.css">
+
+    <!-- Ícones do Font Awesome -->
+    <script src="https://kit.fontawesome.com/b9710ea44b.js"></script>
+</head>
+
+<body class="site-body">
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Barra de navegação -->
+    <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Principal">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">Calculadora do IC</a>
+
+            <!-- Botão do menu no celular -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-lg-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="faltas.html" aria-current="page">Faltas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="notas.html">Nota final</a></li>
+                    <li class="nav-item"><a class="nav-link" href="almoco.html">Almoço</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lanche.html">Lanche</a></li>
+                    <li class="nav-item"><a class="nav-link" href="passagens.html">Passagens</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container site-container" id="conteudo">
+        <h1 class="pagina-titulo">Faltas</h1>
+        <p class="pagina-intro">Descubra quantas faltas você pode ter sem reprovar por frequência (mínimo de 75% de presença).</p>
+
+        <div class="cartao">
+            <div class="campo">
+                <label class="campo-rotulo" for="campo-disciplina">Disciplina <span class="campo-opcional">(opcional)</span></label>
+                <input type="text" id="campo-disciplina" class="form-control nome-disciplina">
+            </div>
+            <div class="campo">
+                <label class="campo-rotulo" for="campo-cht">Carga horária total (C.H.T.)</label>
+                <input type="text" inputmode="decimal" id="campo-cht" class="form-control carga-horaria-total"
+                    aria-describedby="ajuda-cht" required>
+                <p class="campo-ajuda" id="ajuda-cht">Total de horas da disciplina, como aparece na grade (ex.: 60). Cada hora equivale a uma aula de 50 min.</p>
+            </div>
+            <fieldset class="campo-grupo">
+                <legend class="sr-only">Como informar a carga por dia</legend>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="modo-aulas" name="modo-carga-diaria" value="aulas" class="custom-control-input" checked>
+                    <label class="custom-control-label" for="modo-aulas">Informar aulas por dia</label>
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="modo-horas" name="modo-carga-diaria" value="horas" class="custom-control-input">
+                    <label class="custom-control-label" for="modo-horas">Informar horas por dia</label>
+                </div>
+            </fieldset>
+            <div class="campo">
+                <label class="campo-rotulo" for="campo-por-dia" id="rotulo-carga-diaria">Aulas por dia</label>
+                <input type="text" inputmode="numeric" id="campo-por-dia" class="form-control carga-diaria"
+                    aria-describedby="ajuda-carga-diaria">
+                <p class="campo-ajuda" id="ajuda-carga-diaria"></p>
+            </div>
+            <button type="button" class="btn btn-primary btn-block btn-calcular calcular">Calcular</button>
+        </div>
+
+        <div class="alert resultado invisivel" role="alert">
+            <h2 class="alert-heading resultado-titulo" id="titulo-alert">Resultado</h2>
+            <p class="resultado-texto" id="paragrafo-alert"></p>
+        </div>
+    </main>
+
+    <footer class="site-rodape">
+        <div class="site-rodape-conteudo">
+            <p class="rodape-titulo">Criado em 2019 por:</p>
+            <ul class="rodape-autores">
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Rodrigo</span>
+                    <a class="rodape-link" href="https://github.com/Raksantos" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Rodrigo (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/rodrigo-santos-da-silva-175538175/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Rodrigo (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">João</span>
+                    <a class="rodape-link" href="https://github.com/camalejao" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de João (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/jo%C3%A3o-victor-falc%C3%A3o-360862188/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de João (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+                <li class="rodape-autor">
+                    <span class="rodape-nome">Clemens</span>
+                    <a class="rodape-link" href="https://github.com/clemensss" target="_blank" rel="noopener noreferrer"
+                        aria-label="GitHub de Clemens (abre em nova aba)"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a class="rodape-link" href="https://www.linkedin.com/in/clemens-schrage-79509018a/" target="_blank" rel="noopener noreferrer"
+                        aria-label="LinkedIn de Clemens (abre em nova aba)"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- jQuery, Popper.js e Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+    <script src="../assets/js/numeros.js"></script>
+    <script src="../assets/js/validacao.js"></script>
+    <script src="../assets/js/faltas.js"></script>
+    <script src="../assets/js/atalho-enter.js"></script>
+</body>
+
+</html>

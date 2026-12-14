@@ -8,14 +8,14 @@ Ferramenta adotada para auxílio de alunos dos cursos de computação do **Insti
 
 A Calculadora do IC nasceu em **2019**, como projeto de três alunos da então disciplina de *Internet e Web*, do curso de Ciências da Computação da UFAL. De lá pra cá o mundo mudou bastante (pandemia, ensino remoto, novas turmas), mas o propósito segue o mesmo: **feito por alunos do IC para a comunidade do IC e da UFAL**.
 
-Saiba mais na página [Sobre](./sobre.html) do site.
+Saiba mais na página [Sobre](./pages/sobre.html) do site.
 
 ## 🧮 Funcionalidades
 
 - **Faltas** — calcule quantas faltas você pode ter sem reprovar por frequência.
 - **Nota Final** — descubra qual nota você precisa tirar na final para ser aprovado.
-- **Almoço** — some quanto vai gastar com almoço no R.U.
-- **Café** — some quanto vai gastar com café no R.U.
+- **Almoço** — some quanto vai gastar com almoço no R.U., por valor fixo ou por peso.
+- **Lanche** — some quanto vai gastar com café, salgado ou qualquer lanche, informando o preço.
 - **Passagens** — calcule o gasto com passagens de ônibus.
 
 ## 💻 Rodando localmente

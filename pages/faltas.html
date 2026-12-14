@@ -5,7 +5,8 @@
     <!-- Tags meta necessárias para o bootstrap -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
 
     <!-- Import do Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
@@ -17,10 +18,10 @@
     <title>Calculadora do IC</title>
 </head>
 
-<body class="bg-info" style="display: flex; min-height: 100vh; flex-direction: column;">
+<body class="bg-info site-body">
     <!-- Barra de navegação -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light mb-5">
-        <a class="navbar-brand" href="index.html">Calculadora-IC</a>
+        <a class="navbar-brand" href="../index.html">Calculadora-IC</a>
 
         <!-- Botão para mobile -->
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
@@ -32,19 +33,19 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="../index.html">Home</span></a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="faltas.html">Faltas</a>
+                <li class="nav-item active">
+                    <a class="nav-link" href="faltas.html">Faltas <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="notas.html">Nota Final</a>
                 </li>
-                <li class="nav-item active">
-                    <a class="nav-link" href="almoco.html">Almoço <span class="sr-only">(current)</span></a>
+                <li class="nav-item">
+                    <a class="nav-link" href="almoco.html">Almoço</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="cafe.html">Café</a>
+                    <a class="nav-link" href="lanche.html">Lanche</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="passagens.html">Passagens</a>
@@ -57,39 +58,47 @@
     </nav>
 
     <!-- Container do texto principal -->
-    <div class="container mx-auto text-light mb-5" style="flex: 1; max-width: 42em;">
+    <div class="container mx-auto text-light mb-5 site-container">
         <main class="text-center text-justify">
-            <br> <br>
-            <h1 class="font-weight-bold mb-3 pb-3">ALMOÇO</h1>
+            <br><br>
+            <h1 class="font-weight-bold mb-3 pb-3">FALTAS</h1>
             <div class="input-group mb-3">
                 <div class="input-group-prepend">
-                    <label class="input-group-text" for="select-restaurante">Restaurante</label>
+                    <span class="input-group-text">Disciplina</span>
                 </div>
-                <select class="custom-select restaurante" required id="select-restaurante">
-                    <option value="0" disabled selected>Selecione...</option>
-                    <option value="3">Restaurante Universitário</option>
-                    <option value="17">BIRA</option>
-                    <option value="17">CEDU - por peso (gramas)</option>
-                    <option value="30">CIC - por peso (gramas)</option>
-                </select>
+                <input type="text" class="form-control nome-disciplina" placeholder="Opcional">
             </div>
-            <div class="input-group mb-3" id="input-quantidade" hidden="">
+            <div class="input-group mb-3">
                 <div class="input-group-prepend">
-                    <span class="input-group-text">Quantidade</span>
+                    <span class="input-group-text">C.H.T
+                        <i class="text-dark fas fa-question-circle ml-2" data-toggle="tooltip" data-placement="top"
+                            title="Carga Horária Total: total de horas da disciplina, como aparece na grade (ex.: 60). Cada hora equivale a uma aula de 50 min."></i>
+                    </span>
                 </div>
-                <input type="number" min="1" max="31" required class="form-control quantidade">
+                <input type="text" inputmode="decimal" class="form-control carga-horaria-total" required>
             </div>
-            <div class="input-group mb-3" id="input-peso" hidden="">
+            <div class="mb-2">
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="modo-aulas" name="modo-carga-diaria" value="aulas" class="custom-control-input" checked>
+                    <label class="custom-control-label" for="modo-aulas">Informar aulas por dia</label>
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="modo-horas" name="modo-carga-diaria" value="horas" class="custom-control-input">
+                    <label class="custom-control-label" for="modo-horas">Informar horas por dia</label>
+                </div>
+            </div>
+            <div class="input-group mb-1">
                 <div class="input-group-prepend">
-                    <span class="input-group-text">Peso (gramas)</span>
+                    <span class="input-group-text" id="rotulo-carga-diaria">Aulas por dia</span>
                 </div>
-                <input type="number" min="1" max="5000" required class="form-control peso">
+                <input type="text" inputmode="numeric" class="form-control carga-diaria">
             </div>
+            <small class="form-text mb-3" id="ajuda-carga-diaria"></small>
             <button type="button" class="btn btn-light mt-2 center calcular">Calcular</button>
         </main>
         <br>
-        <div class="alert alert-success invisivel" role="alert">
-            <h4 class="alert-heading text-center">Resultado</h4>
+        <div class="alert invisivel" role="alert">
+            <h4 class="alert-heading text-center" id="titulo-alert">Resultado</h4>
             <hr>
             <p class="text-center" id="paragrafo-alert"></p>
         </div>
@@ -119,7 +128,15 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
         integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
         crossorigin="anonymous"></script>
-    <script type="text/javascript" src="js/almoco.js"></script>
+    <script src="../assets/js/numeros.js"></script>
+    <script src="../assets/js/validacao.js"></script>
+    <script type="text/javascript" src="../assets/js/faltas.js"></script>
+    <script src="../assets/js/atalho-enter.js"></script>
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip()
+        });
+    </script>
 </body>
 
 </html>

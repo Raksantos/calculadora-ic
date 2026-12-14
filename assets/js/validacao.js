@@ -80,7 +80,7 @@ function mostrarErros(erros) {
 
 // ao editar um campo, a borda vermelha dele some
 function tiraVermelho(event) {
-    if (event.target.classList) event.target.classList.remove("is-invalid");
+    event.target.classList.remove("is-invalid");
 }
 document.addEventListener("input", tiraVermelho);
 document.addEventListener("change", tiraVermelho);

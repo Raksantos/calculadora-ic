@@ -80,7 +80,6 @@ var FILTROS_DIGITACAO = {
 
 document.addEventListener("input", function (event) {
     var campo = event.target;
-    if (!campo.getAttribute) return;
     var tipo = campo.getAttribute("data-filtro") || campo.getAttribute("inputmode");
     var permitido = FILTROS_DIGITACAO[tipo];
     if (!permitido) return;

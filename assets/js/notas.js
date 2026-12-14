@@ -20,8 +20,6 @@ botaoCalcular.addEventListener("click", function (event) {
     if (ab1.value.trim() === "") ab1.value = 0;
     if (ab2.value.trim() === "") ab2.value = 0;
 
-    // atribuindo o componente de saída a uma variável
-
     // calculando a media com a função calculaNota
     // convertendo os textos dos campos em números (aceita vírgula ou ponto; NaN se vazio/inválido)
     var nAb1 = lerNumero(ab1.value);

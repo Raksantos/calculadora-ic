@@ -5,7 +5,8 @@
     <!-- Tags meta necessárias para o bootstrap -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/site.css">
 
     <!-- Import do Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
@@ -17,10 +18,10 @@
     <title>Calculadora do IC</title>
 </head>
 
-<body class="bg-info" style="display: flex; min-height: 100vh; flex-direction: column;">
+<body class="bg-info site-body">
     <!-- Barra de navegação -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light mb-5">
-        <a class="navbar-brand" href="index.html">Calculadora-IC</a>
+        <a class="navbar-brand" href="../index.html">Calculadora-IC</a>
 
         <!-- Botão para mobile -->
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
@@ -32,7 +33,7 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="../index.html">Home</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="faltas.html">Faltas</a>
@@ -57,7 +58,7 @@
     </nav>
 
     <!-- Container do texto principal -->
-    <div class="container mx-auto text-light mb-5" style="flex: 1; max-width: 42em;">
+    <div class="container mx-auto text-light mb-5 site-container">
         <main class="text-center text-justify">
             <br> <br>
             <h1 class="font-weight-bold mb-3 pb-3">NOTAS</h1>
@@ -116,7 +117,7 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
         integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
         crossorigin="anonymous"></script>
-    <script type="text/javascript" src="js/notas.js"></script>
+    <script type="text/javascript" src="../assets/js/notas.js"></script>
     <script>
             $(function () {
                 $('[data-toggle="tooltip"]').tooltip()

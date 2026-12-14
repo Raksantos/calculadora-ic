@@ -1,0 +1,19 @@
+/* Estilos próprios do projeto (o restante vem do Bootstrap). */
+
+/* Rodapé sempre no fim da página: body em coluna ocupando a tela toda */
+.site-body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+/* Conteúdo principal ocupa o espaço restante e tem largura limitada */
+.site-container {
+  flex: 1;
+  max-width: 42em;
+}
+
+/* Esconde o alerta de resultado até haver algo para mostrar */
+.invisivel {
+  display: none;
+}
